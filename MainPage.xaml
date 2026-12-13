@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             x:Class="PM2E330148.MainPage"
+             Title="Mi cobertura">
+
+    <Grid RowDefinitions="*,Auto,Auto,Auto,Auto" Padding="12" RowSpacing="8">
+        <maps:Map x:Name="mapa" Grid.Row="0" IsShowingUser="True" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+            <Button Grid.Row="0" Grid.Column="0" Text="Mi ubicación" Clicked="OnMiUbicacionClicked" />
+            <Button Grid.Row="0" Grid.Column="1" Text="Sucursal más cercana" Clicked="OnSucursalMasCercanaClicked" />
+            <Button Grid.Row="1" Grid.Column="0" Text="Acercar (1 km)" Clicked="OnAcercarClicked" />
+            <Button Grid.Row="1" Grid.Column="1" Text="Alejar (10 km)" Clicked="OnAlejarClicked" />
+        </Grid>
+
+        <Label x:Name="lblDistancia" Grid.Row="2" Text="Más cercana: --" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label x:Name="lblCobertura" Grid.Row="3" Text="Sin calcular" Padding="10,6" HorizontalTextAlignment="Center" HorizontalOptions="Fill" />
+        <Label x:Name="lblEstado" Grid.Row="4" Text="Listo" FontSize="12" HorizontalTextAlignment="Center" />
+    </Grid>
+</ContentPage>
